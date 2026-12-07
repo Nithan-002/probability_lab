@@ -1,0 +1,61 @@
+import numpy as np
+import matplotlib.pyplot as plt
+np.random.seed(42)
+dice1=np.random.randint(1,7,size=100000)
+print(dice1)
+dice2=np.random.randint(1,7,size=100000)
+print(dice2)
+sums=dice1+dice2
+print(sums)
+count_7=np.count_nonzero(sums==7)
+print(count_7)
+probability_7=count_7/len(sums)
+print(probability_7)
+theoretical_prob=1/6
+print(theoretical_prob)
+abs_error=abs(probability_7-theoretical_prob)
+print(abs_error)
+mean_sum=np.mean(sums)
+print(mean_sum)
+variance=np.var(sums)
+print(variance)
+st_dev=np.std(sums)
+print(st_dev)
+values,count=np.unique(sums,return_counts=True)
+print(values)
+print(count)
+probability=count/len(sums)
+print(probability)
+plt.bar(values,count)
+plt.xlabel("Dice Sum")
+plt.ylabel("Frequency")
+plt.title("Frequency Distribution of Two dice")
+plt.show()
+success=(sums==7)
+print(success)
+cumulative_success=np.cumsum(success)
+print(cumulative_success)
+roll_numbers = np.arange(1, len(sums) + 1)
+cumulative_probability = cumulative_success / roll_numbers
+plt.plot(roll_numbers, cumulative_probability)
+plt.axhline(y=1/6, color="red", linestyle="--", label="Theoretical Probability")
+
+plt.xlabel("Number of Rolls")
+plt.ylabel("Probability of Getting Sum 7")
+plt.title("Probability Convergence")
+plt.legend()
+plt.show()
+theoretical_probabilities = np.array([
+    1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1
+]) / 36
+print("Theoretical Probabilities:")
+print(theoretical_probabilities)
+plt.bar(values - 0.2, probability, width=0.4, label="Experimental")
+
+plt.bar(values + 0.2, theoretical_probabilities, width=0.4, label="Theoretical")
+
+plt.xlabel("Dice Sum")
+plt.ylabel("Probability")
+plt.title("Experimental vs Theoretical Probability")
+plt.legend()
+plt.show()
