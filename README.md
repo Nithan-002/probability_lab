@@ -120,6 +120,17 @@ This initial release covers:
 - Cumulative probability convergence
 - Statistical visualization
 
+## Visualizations
+
+### 1. Frequency Distribution
+![Frequency Distribution](graphs/frequency_distribution.png)
+
+### 2. Probability Convergence
+![Probability Convergence](graphs/probability_convergence.png)
+
+### 3. Experimental vs Theoretical Probability
+![Probability Comparison](graphs/theoretical_vs_experimental.png)
+
 ## Future Improvements
 
 Planned extensions include:

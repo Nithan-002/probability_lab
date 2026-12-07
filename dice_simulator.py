@@ -1,3 +1,4 @@
+
 import numpy as np
 import matplotlib.pyplot as plt
 np.random.seed(42)
@@ -30,6 +31,7 @@ plt.bar(values,count)
 plt.xlabel("Dice Sum")
 plt.ylabel("Frequency")
 plt.title("Frequency Distribution of Two dice")
+plt.savefig("graphs/frequency_distribution.png", dpi=300, bbox_inches="tight")
 plt.show()
 success=(sums==7)
 print(success)
@@ -44,6 +46,7 @@ plt.xlabel("Number of Rolls")
 plt.ylabel("Probability of Getting Sum 7")
 plt.title("Probability Convergence")
 plt.legend()
+plt.savefig("graphs/probability_convergence.png", dpi=300, bbox_inches="tight")
 plt.show()
 theoretical_probabilities = np.array([
     1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1
@@ -51,11 +54,10 @@ theoretical_probabilities = np.array([
 print("Theoretical Probabilities:")
 print(theoretical_probabilities)
 plt.bar(values - 0.2, probability, width=0.4, label="Experimental")
-
 plt.bar(values + 0.2, theoretical_probabilities, width=0.4, label="Theoretical")
-
 plt.xlabel("Dice Sum")
 plt.ylabel("Probability")
 plt.title("Experimental vs Theoretical Probability")
 plt.legend()
+plt.savefig("graphs/theoretical_vs_experimental.png", dpi=300, bbox_inches="tight")
 plt.show()
